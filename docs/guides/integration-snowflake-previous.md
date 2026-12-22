@@ -9,6 +9,10 @@ displayed_sidebar: docs
 
 import Link from '@docusaurus/Link';
 
+export const Deprecated3100 = () => (
+  <span className='pill'>Deprecated.</span>
+);
+
 # Snowflake integration guide (pre-July 2025)
 
 [Snowflake](https://www.snowflake.com/) is a cloud data warehousing solution, where you as a partner can store your data and integrate with the EUID framework. Using Snowflake, EUID enables you to securely share consumer identifier data without exposing sensitive <Link href="../ref-info/glossary-uid#gl-personal-data">personal data</Link>. Even though you have the option to query the Operator Web Services directly for the consumer identifier data, the Snowflake EUID integration offers a more seamless experience.

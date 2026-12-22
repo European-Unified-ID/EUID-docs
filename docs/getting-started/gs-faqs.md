@@ -178,8 +178,6 @@ Here are some frequently asked questions for advertisers and data providers usin
 - [How should I handle user opt-outs?](#how-should-i-handle-user-opt-outs)
 - [Does the same personal data always result in the same raw EUID?](#does-the-same-personal-data-always-result-in-the-same-raw-euid)
 - [If two operators process the same personal data, are the results the same?](#if-two-operators-process-the-same-personal-data-are-the-results-the-same)
-- [How do I know when to refresh the EUID due to salt bucket rotation?](#how-do-i-know-when-to-refresh-the-euid-due-to-salt-bucket-rotation)
-- [Do refreshed emails get assigned to the same bucket that they were previously associated with?](#do-refreshed-emails-get-assigned-to-the-same-bucket-that-they-were-previously-associated-with)
 
 #### How do I know when to refresh a raw EUID?
 
@@ -199,10 +197,6 @@ The raw EUID does not change before the refresh timestamp. After the refresh tim
 The recommended cadence for updating audiences is daily.
 
 A raw EUID for a specific user changes roughly once per year. The latest version of the [POST&nbsp;/identity/map](../endpoints/post-identity-map.md) endpoint provides refresh timestamps that indicate a point after which each raw EUID might refresh. We recommend checking these timestamps daily to ensure your raw EUIDs remain current and valid for audience targeting.
-
-For implementations that reference earlier versions of this endpoint (see [POST&nbsp;/identity/map v2](../endpoints/post-identity-map-v2.md)):
-
-Even though each <Link href="../ref-info/glossary-uid#gl-salt-bucket">salt bucket</Link> is updated roughly once a year, individual bucket updates are spread over the year. This means that about 1/365th of all buckets are rotated daily. If fidelity is critical, consider calling the [POST&nbsp;/identity/buckets](../endpoints/post-identity-buckets.md) endpoint more frequently: for example, hourly.
 
 #### How should I generate the SHA-256 of personal data for mapping?
 
@@ -238,27 +232,3 @@ The result is the same, regardless of the <Link href="../ref-info/glossary-uid#g
 The timing is important only because of refresh cycles. If the underlying values change between one request and another, the result is a different raw EUID.
 
 However, if a publisher sends personal data in a request for an <Link href="../ref-info/glossary-uid#gl-euid-token">EUID token</Link>, via the [POST&nbsp;/token/generate](../endpoints/post-token-generate.md) or [POST&nbsp;/token/refresh](../endpoints/post-token-refresh.md) endpoint or via an SDK, the resulting EUID token contains the same encrypted raw EUID, but the token itself is always unique.
-
-#### How do I know when to refresh the EUID due to salt bucket rotation?
-
-:::note
-This information relates only to implementations using an earlier version of the POST /identity/map endpoint (see [POST&nbsp;/identity/map v2](../endpoints/post-identity-map-v2.md)). We recommend using the latest version (see (see [POST&nbsp;/identity/map](../endpoints/post-identity-map.md))).
-:::
-
-Metadata supplied with the EUID generation request indicates the <Link href="../ref-info/glossary-uid#gl-salt-bucket">salt bucket</Link> used for generating the EUID. Salt buckets persist and correspond to the underlying <Link href="../ref-info/glossary-uid#gl-personal-data">personal data</Link> used to generate a raw EUID. Use the [POST&nbsp;/identity/buckets](../endpoints/post-identity-buckets.md) endpoint to return which salt buckets rotated since a given timestamp. The returned rotated salt buckets inform you which EUIDs to refresh.
-
-:::note
-We do not make any promises about when the rotation takes place. To stay as up-to-date as possible, we recommend doing the checks once per hour.
-:::
-
-#### Do refreshed emails get assigned to the same bucket that they were previously associated with?
-
-:::note
-This information relates only to implementations using an earlier version of the POST /identity/map endpoint (see [POST&nbsp;/identity/map v2](../endpoints/post-identity-map-v2.md)). We recommend using the latest version (see (see [POST&nbsp;/identity/map](../endpoints/post-identity-map.md))).
-:::
-
-Not necessarily. After you remap emails associated with a particular bucket ID, the emails might be assigned to a different bucket ID. To check the bucket ID, see [Generate raw EUID from personal data](../guides/integration-advertiser-dataprovider-overview.md#1-generate-raw-euids-from-personal-data) and save the returned raw EUID and bucket ID again.
-
-:::info
-When mapping and remapping emails, do not make any assumptions about the number of buckets, their rotation dates, or the specific bucket that an email gets assigned to.
-:::

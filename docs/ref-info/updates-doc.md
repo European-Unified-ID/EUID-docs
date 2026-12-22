@@ -44,7 +44,7 @@ The [POST&nbsp;/identity/map](../endpoints/post-identity-map.md) endpoint docume
 - Added a new [Rate limiting](../endpoints/post-identity-map.md#rate-limiting) section documenting that the endpoint enforces rate limits to safeguard against bursts of incoming traffic.
 - Removed the previous recommendation to send batches sequentially over a single HTTP connection.
 
-These changes apply to both [v2](../endpoints/post-identity-map-v2.md) and [v3](../endpoints/post-identity-map.md) endpoints.
+These changes apply to both v2 and [v3](../endpoints/post-identity-map.md) endpoints.
 
 <!-- UID2-6642 -->
 
