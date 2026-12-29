@@ -231,4 +231,4 @@ The result is the same, regardless of the <Link href="../ref-info/glossary-uid#g
 
 The timing is important only because of refresh cycles. If the underlying values change between one request and another, the result is a different raw EUID.
 
-However, if a publisher sends personal data in a request for an <Link href="../ref-info/glossary-uid#gl-euid-token">EUID token</Link>, via the [POST&nbsp;/token/generate](../endpoints/post-token-generate.md) or [POST&nbsp;/token/refresh](../endpoints/post-token-refresh.md) endpoint or via an SDK, the resulting EUID token contains the same encrypted raw EUID, but the token itself is always unique.
+However, if a publisher requests an <Link href="../ref-info/glossary-uid#gl-euid-token">EUID token</Link> using the same personal data, the resulting token contains the same encrypted raw EUID. The token itself is always unique, regardless of whether the publisher uses the [POST&nbsp;/token/generate](../endpoints/post-token-generate.md) or [POST&nbsp;/token/refresh](../endpoints/post-token-refresh.md) endpoint or an SDK.

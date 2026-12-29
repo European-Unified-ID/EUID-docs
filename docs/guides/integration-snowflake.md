@@ -118,7 +118,7 @@ You can map personal data to EUIDs by using the following function:
 
 - `FN_T_IDENTITY_MAP_V3` (for details, see [Map personal data](#map-personal-data))
 
-The earlier function, `FN_T_IDENTITY_MAP`, is no longer supported as of December 31, 2026. For help migrating to `FN_T_IDENTITY_MAP_V3`, see the [Migration guide](#migration-guide).The earlier function, `FN_T_IDENTITY_MAP`, is no longer supported as of December 31, 2026. For help migrating to `FN_T_IDENTITY_MAP_V3`, see the [Migration guide](#migration-guide).
+The earlier function, `FN_T_IDENTITY_MAP`, is no longer supported as of December 31, 2026. For help migrating to `FN_T_IDENTITY_MAP_V3`, see the [Migration guide](#migration-guide).
 
 To identify the EUIDs that you must regenerate, monitor the `REFRESH_FROM` timestamps returned by the `FN_T_IDENTITY_MAP_V3` function. For details, see [Monitor raw EUID refresh and regenerate raw EUIDs](#monitor-raw-euid-refresh-and-regenerate-raw-euids).
 

@@ -8,7 +8,7 @@ displayed_sidebar: docs
 import Link from '@docusaurus/Link';
 
 :::important
-This endpoint is no longer supported as of December 31, 2026. `POST /v3/identity/map` does not need it; use the `refresh_from timestamps` instead. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap).
+This endpoint is no longer supported as of December 31, 2026. The `POST /v3/identity/map` endpoint does not need it; use the `refresh_from timestamps` instead. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap).
 :::
 
 # POST /identity/buckets
