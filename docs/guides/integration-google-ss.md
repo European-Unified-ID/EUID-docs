@@ -123,7 +123,7 @@ For details, see [Publisher integration guide, server-side](integration-publishe
 
 If you're using the SDK for JavaScript version 3.4.5 or later, the EUID secure signals script uses the `getAdvertisingTokenAsync` function provided in the SDK to get the fresh advertising token, and then pushes the token to Google Ad Manager.
 
-This script is hosted on CDN.
+Add this script to your page as described in [Allow Secure Signals sharing](#allow-secure-signals-sharing).
 
 For details, see [Client-server integration guide for JavaScript](integration-javascript-client-server.md).
 
@@ -135,7 +135,7 @@ If you're using the SDK for JavaScript version 3.4.5 or later, the EUID secure s
 
 <!-- (UID2/EUID diff re JS SDK ver at 20240813 UID2 3.0.0 EUID 3.4.0. 170 | 20240904 EUID 3.4.5) -->
 
-This script is hosted on CDN.
+Add this script to your page as described in [Allow Secure Signals sharing](#allow-secure-signals-sharing).
 
 For details, see [Client-side integration guide for JavaScript](integration-javascript-client-side.md).
 
