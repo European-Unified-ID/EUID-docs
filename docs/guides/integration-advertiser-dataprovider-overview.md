@@ -47,10 +47,6 @@ At a high level, the steps for advertisers and data providers integrating with E
 
 6. [Monitor for opt-out status](#6-monitor-for-opt-out-status)
 
-:::note
-If your implementation uses a version of the [POST&nbsp;/identity/map](../endpoints/post-identity-map.md) endpoint earlier than version 3, see [Using POST /v2/identity/map](#using-post-v2identitymap). If you're using this version, we recommend you upgrade as soon as possible to take advantage of the enhancements.
-:::
-
 ## Summary of implementation options
 
 The following table shows the implementation options that are available for advertisers and data providers, for each of the high-level steps. Some steps are managed solely as part of your own custom implementation; some steps can be managed by one or more of the EUID implementation options available. For details, click the link on each step.

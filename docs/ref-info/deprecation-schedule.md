@@ -44,14 +44,14 @@ For documentation, see [Private Operator for AWS integration guide](../guides/op
 ## Endpoint versions
 
 :::important
-After the deprecation date, these endpoints are no longer supported.
+As of December 31, 2026, these endpoints are no longer supported.
 :::
 
 Version 2 of the `POST /identity/map` endpoint is no longer supported. Use version 3. For details, see [Version 3 improvements](../endpoints/post-identity-map.md#version-3-improvements).
 
 With version 3 of the `POST /identity/map` endpoint, the `POST /identity/buckets` endpoint is no longer used at all.
 
-The following table shows the deprecation schedule for the v2 endpoints.
+The following table shows the v2 endpoints that are no longer supported.
 
 Endpoint | Deprecation Date | 
 | ------- | ------ |
