@@ -198,7 +198,7 @@ If you're using server-side integration (see [Publisher integration guide, serve
 
 The following instructions provide an example of how to map personal data to raw EUIDs using the latest version of the `POST /identity/map` endpoint.
 
-For the earlier version, see [Previous version (using POST /v2/identity/map)](#previous-version-using-post-v2identitymap). For migration steps to the latest version, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
+For migration steps to the latest version, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
 
 ### Map personal data to raw EUIDs
 
@@ -368,48 +368,4 @@ To update personal data mapping from version 2 to version 3 of the `POST /identi
 
    # Alternatively, you can retrieve the reason as a string. Values match v2 unmapped values.
    raw_reason = unmapped.raw_reason
-   ```
-
-### Previous version (using POST /v2/identity/map)
-
-:::note
-The v2 Identity Map SDK is an earlier version maintained for backwards compatibility. Migrate to the current SDK for improved performance, multi-identity type support, and better EUID rotation management.
-
-New integrations should not use this version.
-
-For instructions, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
-:::
-
-To map email addresses, phone numbers, or their respective hashes to their raw EUIDs and salt bucket IDs, if you're using an earlier SDK version that uses `POST /identity/map` version 2, follow these steps.
-
-#### Monitor rotated salt buckets
-
-To monitor salt buckets, follow these steps.
-
-1. Create an instance of `IdentityMapClient` as an instance variable or reuse the one from [Map personal data to raw EUIDs:](#map-personal-data-to-raw-euids)
-
-   ```py
-   client = IdentityMapClient(base_url, api_key, client_secret)
-   ```
-
-2. Call a function that takes the timestamp string as input and generates an `IdentityBucketsResponse` object. The timestamp string should be in ISO 8601 format: `YYYY-MM-DD[*HH[:MM[:SS[.fff[fff]]]][+HH:MM[:SS[.ffffff]]]]`.
-The following examples are valid timestamp strings:
-   - Date in local timezone: `2024-08-18`
-   - Date and time in UTC: `2024-08-18T14:30:15.123456+00:00`
-   - Date and time in CEST: `2024-08-18T14:30:15.123456+02:00`
-
-   ```py
-      since_timestamp = '2024-08-18T14:30:15+00:00'
-      identity_buckets_response = client.get_identity_buckets(datetime.fromisoformat(since_timestamp))
-   ```
-
-3. The `IdentityBucketsResponse` object contains the `bucket_id` and the `last_updated` timestamp which is in UTC. Iterate through the list of rotated salt buckets and extract the `bucket_id` and `last_updated` timestamp as follows:
-
-   ```py
-   if identity_buckets_response.buckets:
-       for bucket in identity_buckets_response.buckets:
-           bucket_id = bucket.get_bucket_id()         # example "bucket_id": "a30od4mNRd"
-           last_updated = bucket.get_last_updated()   # example "last_updated" "2024-08-19T22:52:03.109"
-   else:
-       print("No bucket was returned")
    ```

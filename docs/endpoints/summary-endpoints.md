@@ -35,30 +35,13 @@ The following endpoints are for retrieving and managing EUID tokens (identity to
 
 ## Identity map
 
-The following endpoints are used by advertisers and third-party data providers. Publishers do not need to use these endpoints.
-
-### Latest POST /v3/identity/map endpoint
-
-In the latest identity map integration, you only need to call one endpoint, `POST /v3/identity/map`. The `POST /identity/buckets` endpoint is not part of the workflow.
-
-:::important
-If you're using the earlier version, we recommend that you upgrade as soon as possible, to take advantage of improvements.
-:::
+The following endpoint is used by advertisers and third-party data providers. Publishers do not need to use this endpoint.
 
 The latest identity map integration uses the following endpoint:
 
 | Endpoint | Description | Request encryption | Response decryption |
 | :--- | :--- | :--- | :--- |
 | [POST&nbsp;/v3/identity/map](post-identity-map.md) | Maps raw EUIDs, previous raw EUIDs, and refresh timestamps for one or more email addresses, phone numbers, or their respective hashes.  | Required | Required |
-
-### Earlier POST /v2/identity/map endpoints
-
-The following endpoints are part of the earlier identity map integration (version 2).
-
-| Endpoint | Description | Request encryption | Response decryption |
-| :--- | :--- | :--- | :--- |
-| [POST&nbsp;/identity/buckets](post-identity-buckets.md) | Monitors rotated salt buckets using their last updated timestamp. | Required | Required |
-| [POST&nbsp;/v2/identity/map)](post-identity-map-v2.md) | Retrieves raw EUIDs and salt bucket IDs for one or more email addresses, phone numbers, or their respective hashes.  | Required | Required |
 
 ## Opt-out status
 
